@@ -56,3 +56,15 @@ Run `/genius:reasoning` at any point to have Claude explicitly load and summariz
 | `/genius:preflight [task]` | Bind a 5-field contract before non-trivial action (one field per proof) |
 | `bin/setup` | Manually inject identity into Claude Code and Cursor |
 | `bin/teardown [--confirm]` | Remove the injection (dry-run by default) |
+
+## Validation
+
+`eval/validate.sh` asserts the plugin still exposes `/genius:reasoning` and
+`/genius:preflight` and that the `SessionStart` hook points at a file that
+exists. It runs structural checks anywhere (bash + jq) and, when the `claude`
+CLI is present, also installs from the marketplace and introspects the live
+plugin. CI runs it on every PR (`.github/workflows/eval.yml`).
+
+```sh
+bash eval/validate.sh
+```

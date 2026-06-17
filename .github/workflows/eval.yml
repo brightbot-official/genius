@@ -1,0 +1,16 @@
+name: eval
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # jq is preinstalled on ubuntu-latest; the `claude` CLI is not, so the
+      # eval runs its static tier here. The live tier runs in a devbox session.
+      - name: Validate /genius:* skills + SessionStart hook
+        run: bash eval/validate.sh
